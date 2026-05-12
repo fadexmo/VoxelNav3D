@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoxelNav3D</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="panel">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <h1>VoxelNav3D</h1>
+            <p>3D path planning engine</p>
+          </div>
+        </div>
+
+        <section class="control-group">
+          <h2>World</h2>
+          <label>
+            Width
+            <input id="width" type="number" min="4" max="80" value="28" />
+          </label>
+          <label>
+            Height
+            <input id="height" type="number" min="4" max="80" value="18" />
+          </label>
+          <label>
+            Depth
+            <input id="depth" type="number" min="2" max="40" value="10" />
+          </label>
+          <label>
+            Obstacle ratio
+            <input id="ratio" type="range" min="0" max="0.45" step="0.01" value="0.16" />
+            <span id="ratioValue">0.16</span>
+          </label>
+          <label>
+            Seed
+            <input id="seed" type="number" value="7" />
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>Planner</h2>
+          <label>
+            Algorithm
+            <select id="algorithm">
+              <option value="astar">A*</option>
+              <option value="dijkstra">Dijkstra</option>
+              <option value="rrt-star">RRT*</option>
+            </select>
+          </label>
+          <label class="check">
+            <input id="diagonal" type="checkbox" />
+            <span>26-neighbor movement</span>
+          </label>
+        </section>
+
+        <div class="actions">
+          <button id="generateBtn" type="button">Generate</button>
+          <button id="solveBtn" type="button">Solve</button>
+        </div>
+
+        <section class="metrics" id="metrics">
+          <div><span>Status</span><strong id="status">Idle</strong></div>
+          <div><span>Distance</span><strong id="distance">-</strong></div>
+          <div><span>Visited</span><strong id="visited">-</strong></div>
+          <div><span>Runtime</span><strong id="runtime">-</strong></div>
+        </section>
+      </aside>
+
+      <section class="stage">
+        <div class="canvas-wrap">
+          <canvas id="scene" aria-label="Voxel world visualization"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

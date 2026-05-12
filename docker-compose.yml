@@ -1,0 +1,8 @@
+services:
+  voxelnav3d:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONPATH: /app/backend
+

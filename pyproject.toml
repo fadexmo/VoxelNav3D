@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxelnav3d"
+version = "0.1.0"
+description = "3D voxel path planning engine with grid search, RRT*, benchmarks, API, and viewer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mohamed Fadli" }]
+dependencies = []
+
+[project.scripts]
+voxelnav = "voxelnav3d.cli:main"
+
+[tool.setuptools.package-dir]
+"" = "backend"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
